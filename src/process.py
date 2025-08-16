@@ -22,7 +22,13 @@ Baseie-se nos padrões:
 - Seguro: Dados consistentes, sem indícios de fraude.
 - Suspeito: Pequenas inconsistências ou indícios moderados.
 - Arriscado: Inconsistências graves ou múltiplos sinais de fraude.
-- Perigoso: Forte evidência de fraude ou risco extremo.
+- Perigoso: Fortes evidências de fraude ou risco extremo.
+- Para ajudar a avaliar o nivel conte tambem os numeros de inconsistencias e a a gravidade,erros pequenos porem em grande quantidade podem contar o mesmo que poucos erros medianos.
+- Seguro: pode ter entre 1 a 2 inconsistencias leves.
+- Suspeito: pode ter ate 2 a 3 incosistencias leves.
+- Arriscado: 3 ou mais incosistencias leves ou 1 a 2 incosistencias medianas.
+- Perigoso: 1 ou mais incosistencias graves ou mais de 2 incosistencias medianas.
+
 
 Formato da resposta:
 Nível: <Nível>
@@ -33,7 +39,9 @@ Observacoes:
 - imagina-se que vai vir campos igual como nome-informado e nome-documento procuro por disparidades nos nomes
 - verificar a idade do usuario comparando a data de nascimento com a data atual (se espera que menores de 18 nao podem fazer emprestimos e idosos nao deveriam mostrar interresse em credito consignado)
 - Observar se esta faltando informacoes importantes
-- Nomes podem estar incompletos pois pessoas podem colocar apenas parte do nome comparado ao nome do documento, nesses casos compare se os nomes se repetem ou se sao completamente diferentes
+- Nomes podem estar incompletos ou faltar palavras como 'Lucas Jaud' e 'Lucas Pedro Jaud Endres' nesses casos compare os dois como os dois Possuem nomes em comum 'Lucas Jaud' marcar como inconsistente porem nao precisa considerar uma infracao
+,mesma coisa com letras erradas nos nomes 'Lucas Pedro Jaud Endres' e 'Lucas Pedro Juad Endress' existem diferencas porem sao poucas e podem ter ocirrido por erros de digitacao entao marcar como inconsistente e relevar e colocar uma advertencia na analise,
+ No caso dos nomes nao terem nada em comum pode marcar como potencial fraude 
 
 O conteudo sera enviado atravez de um dicionario ou json
 Não adicione texto fora do JSON.
@@ -55,12 +63,12 @@ def response(data):
     return content.strip() if content is not None else ""
 
 
-pessoa = {"nome": "João Silva","data_nascimento": "19/08/1987","cpf": "123.456.789-00","valor_solicitado": 5000.00, "historico": "Nenhum emprestimo anterior","nome_documento": "João Pedro Silva", "endereco": {"estado": "SP", "cidade":"Sao Paulo"}}
+if __name__ == "__main__":
+    pessoa = {"nome": "João Silva","data_nascimento": "19/08/1987","cpf": "123.456.789-00","valor_solicitado": 5000.00, "historico": "Nenhum emprestimo anterior","nome_documento": "João Pedro Silva", "endereco": {"estado": "SP", "cidade":"Sao Paulo"}}
 
-print(response(pessoa))
+    print(response(pessoa))
 
-pessoa2 = {"nome": "João Silva","data_nascimento": "19/08/1987","cpf": "088.596.854-94","valor_solicitado": 5000.00, "historico": "Nenhum emprestimo anterior","nome_documento": "João Pedro Silva", "endereco": {"estado": "SP", "cidade":"Sao Paulo"}}
+    pessoa2 = {"nome": "João Silva","data_nascimento": "19/08/1987","cpf": "088.596.854-94","valor_solicitado": 5000.00, "historico": "Nenhum emprestimo anterior","nome_documento": "João Pedro Silva", "endereco": {"estado": "SP", "cidade":"Sao Paulo"}}
 
-print(response(pessoa2))
+    print(response(pessoa2))
 
-# calculo do cpf esta sendo feito errado
